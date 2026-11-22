@@ -62,16 +62,17 @@ const email = L.privacyEmail;
       </ul>
 
       <h2 id="app">5. The Android app</h2>
-      <p>The Ilm Vanta app is for parents and teachers of schools that use Ilm Vanta. It shows the same school records as the web app, limited to what the signed-in person is allowed to see. The app:</p>
+      <p>The Ilm Vanta app is for parents, teachers and, where a school enables student access, students of schools that use Ilm Vanta. It shows the same school records as the web app, limited to what the signed-in person is allowed to see. The app:</p>
       <ul>
         <li>creates a random installation ID and sends it with the device's name or model and the platform (Android) when you sign in, so you and your school can see and end your sign-ins;</li>
         <li>keeps you signed in with a token stored in the phone's secure storage; the server keeps only a hash of it, and a sign-in lasts at most 90 days;</li>
         <li>asks your permission before showing notifications; if you allow them, the phone's push token is stored with your sign-in and removed when you sign out;</li>
         <li>keeps recent data on the phone so it can be read without internet (and, for teachers, attendance marked offline until it can be sent); this copy is encrypted, cleared when you sign out, and removed after 30 days;</li>
         <li>creates a temporary file when you share a challan or report card, and deletes it after sharing;</li>
+        <li>lets a teacher deliberately choose a worksheet or profile photo, and a student deliberately choose homework photos, through the phone's system picker; it receives only the item that person chooses, not the rest of the photo library or files;</li>
         <li>remembers your language choice (English or Urdu).</li>
       </ul>
-      <p>The app does not use your location, camera, microphone, contacts, photos or files, and it contains no advertising, analytics or crash-reporting tools.</p>
+      <p>The app does not request access to your location, camera, microphone, contacts or whole photo/file library, and it contains no advertising, analytics or crash-reporting tools.</p>
 
       <h2 id="notifications">6. Notifications and email</h2>
       <p>Schools can send notices, absence alerts and fee reminders to the app's inbox, as push notifications, and by email. Push notifications are delivered through Expo's push service and Google's Firebase Cloud Messaging. What shows on a locked phone never includes CNIC numbers, phone numbers or registration numbers; a money amount appears only in the message that a payment was received. Email is sent through Google's Gmail SMTP service. WhatsApp buttons open the sender's own WhatsApp with a ready message; Ilm Vanta does not send WhatsApp messages itself.</p>
@@ -118,7 +119,9 @@ const email = L.privacyEmail;
       <p>All connections use HTTPS. Passwords and app sign-in tokens are stored only as hashes. Each school's data is kept separate, and staff see only what their role allows. Accounts are locked after repeated wrong passwords. Uploaded photos are cleaned of their location and other hidden information when they are saved; photos and documents are kept in private storage and open only through links that expire after 5 minutes. Data kept on phones is encrypted. No system is perfectly secure, and we will tell affected schools without delay if we learn of a breach that affects their data.</p>
 
       <h2 id="children">13. Children</h2>
-      <p>Schools keep records about their students, who are children, as part of running the school. Children do not sign in to Ilm Vanta: only school staff and parents or guardians aged 18 or over do. Schools are responsible for informing parents about the records they keep.</p>
+      <p>Schools keep records about their students, who may be children, as part of running the school. A school may enable a student's own app access and a parent, guardian or authorised member of school staff gives that student the sign-in password. Student access is off unless the school enables it, is limited to that student's own school information, and does not include fees, sibling records, staff tools or Ask Ilm Vanta.</p>
+      <p>A signed-in student may see their timetable, attendance, date sheet, results, report card, homework, class diary, announcements and practice plans. They may mark assigned practice steps, mark homework done, add a note and deliberately choose homework photos through the phone's system picker. Student notifications are limited to schoolwork and academic notices; the app does not send students fee or attendance alerts or email.</p>
+      <p>Schools are responsible for telling parents and students what records they keep, deciding the ages for which student access is suitable, and giving or withdrawing access. A parent, guardian or the school may request access, correction or deletion for a student as explained below.</p>
 
       <h2 id="rights">14. Your choices and requests</h2>
       <p>If you are a parent, guardian, student or staff member, please contact <strong>your school</strong> first to see, correct or delete information it keeps about you or your child; the school can make most changes itself, and we help schools with any request. You can also write to us at <a href={`mailto:${email}`}>{email}</a> and we will pass your request to the school.</p>
